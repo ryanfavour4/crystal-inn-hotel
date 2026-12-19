@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { serifFont } from "@/app/fonts";
 
 interface MobileBookingModalProps {
   isOpen: boolean;
@@ -45,24 +46,24 @@ export function MobileBookingModal({
   }, [isOpen]);
 
   const show = isOpen || mounted;
-  const cls = [show ? "show" : "", animateOpen ? "open" : ""]
+  const stateClasses = [show ? "show" : "", animateOpen ? "open" : ""]
     .filter(Boolean)
     .join(" ");
 
   return (
     <div
       id="bookModal"
-      className={cls || undefined}
+      className={`fixed inset-0 z-[160] bg-ivory flex-col${stateClasses ? ` ${stateClasses}` : ""}`}
       role="dialog"
       aria-modal="true"
       aria-label="Book your stay"
     >
-      <div className="mhead">
-        <span className="serif">
+      <div className="flex justify-between items-center pt-5 container-pad pb-2">
+        <span className={`${serifFont.className} font-normal text-[30px]`}>
           Book your <em>stay</em>
         </span>
         <button
-          className="x"
+          className="w-11 h-11 text-[26px] leading-none font-light"
           id="bookClose"
           type="button"
           aria-label="Close booking"
@@ -71,7 +72,10 @@ export function MobileBookingModal({
           ×
         </button>
       </div>
-      <div className="mscroll" id="bookSlot">
+      <div
+        className="overflow-y-auto pt-[14px] container-pad pb-[calc(28px+env(safe-area-inset-bottom,0px))] flex-1"
+        id="bookSlot"
+      >
         {show ? children : null}
       </div>
     </div>

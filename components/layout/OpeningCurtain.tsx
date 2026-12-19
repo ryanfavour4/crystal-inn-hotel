@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { serifFont } from "@/app/fonts";
 
 interface OpeningCurtainProps {
   reduced: boolean;
@@ -45,18 +46,23 @@ export function OpeningCurtain({ reduced, onReady }: OpeningCurtainProps) {
   return (
     <div
       id="curtain"
-      className={lifting ? "lift" : undefined}
+      className={`fixed inset-0 z-[200] bg-ivory grid place-items-center${lifting ? " lift" : ""}`}
       aria-hidden="true"
       onClick={finish}
     >
-      <div className="word" id="curtainWord">
+      <div
+        className={`${serifFont.className} word flex text-[clamp(30px,6vw,54px)] tracking-[.55em] [text-indent:.55em]`}
+        id="curtainWord"
+      >
         {LETTERS.map((ch, i) => (
           <span key={i} style={{ animationDelay: `${i * 0.07}s` }}>
             {ch}
           </span>
         ))}
       </div>
-      <small>Hotels &amp; Residences</small>
+      <small className="absolute mt-[110px] text-[10px] tracking-[.4em] text-faint uppercase">
+        Hotels &amp; Residences
+      </small>
     </div>
   );
 }

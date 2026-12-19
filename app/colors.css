@@ -1,0 +1,22 @@
+@theme {
+  --color-white: #ffffff;
+  --color-ivory: #f7f4ee;
+  --color-ivory2: #efe9df;
+  --color-stone: #e3dccf;
+  --color-line: #ddd5c7;
+  --color-line-soft: #ece6da;
+  --color-ink: #1d1a16;
+  --color-muted: #6e675c;
+  --color-faint: #9a9284;
+  --color-bronze: #96754a;
+  --color-hero-bg: #14110d;
+  --color-field-hover: #fbf9f5;
+  --color-field-active: #f6f1e8;
+  --color-range-bg: #f0e9dc;
+  --color-cal-disabled: #cfc8b8;
+  --color-result-bg: #fbf8f2;
+  --color-footer-bg: #171410;
+  --color-footer-text: #cfc7b8;
+  --color-footer-muted: #a99f8d;
+  --color-footer-dim: #7d7466;
+}

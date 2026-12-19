@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { serifFont } from "@/app/fonts";
 import { ArrowLeft, ArrowRight } from "@/components/ui/ArrowIcons";
 import { dOnly, fmt, nightsBetween, plural } from "@/utils/booking";
 
@@ -49,11 +50,16 @@ export function BookingCalendar({
       const d = idx + 1;
       const date = new Date(m0.getFullYear(), m0.getMonth(), d);
       const t = date.getTime();
-      let cls = "";
-      if (checkIn && t === checkIn.getTime()) cls = "sel";
-      else if (checkOut && t === checkOut.getTime()) cls = "sel";
-      else if (checkIn && checkOut && t > checkIn.getTime() && t < checkOut.getTime()) {
-        cls = "inrange";
+      let stateCls = "";
+      if (checkIn && t === checkIn.getTime()) stateCls = "sel";
+      else if (checkOut && t === checkOut.getTime()) stateCls = "sel";
+      else if (
+        checkIn &&
+        checkOut &&
+        t > checkIn.getTime() &&
+        t < checkOut.getTime()
+      ) {
+        stateCls = "inrange";
       }
       const isPast = date < today;
 
@@ -61,7 +67,9 @@ export function BookingCalendar({
         <button
           key={d}
           type="button"
-          className={cls || undefined}
+          className={`h-[42px] w-[42px] justify-self-center text-[13.5px] font-medium relative rounded-full transition-[background,color] duration-200 enabled:hover:bg-ivory2 disabled:text-cal-disabled disabled:cursor-default${
+            stateCls ? ` ${stateCls}` : ""
+          }`}
           disabled={isPast}
           aria-label={fmt(date)}
           onClick={() => onPickDate(date)}
@@ -73,15 +81,20 @@ export function BookingCalendar({
 
     return (
       <div className="cal" key={`${m0.getFullYear()}-${m0.getMonth()}`}>
-        <h4>
+        <h4 className={`${serifFont.className} text-[21px] font-medium mb-[14px]`}>
           {m0.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
         </h4>
-        <div className="dow">
+        <div className="grid grid-cols-7">
           {DOW.map((x) => (
-            <span key={x}>{x}</span>
+            <span
+              key={x}
+              className="text-[9.5px] font-bold tracking-[.14em] text-faint text-center py-[6px] uppercase"
+            >
+              {x}
+            </span>
           ))}
         </div>
-        <div className="days">
+        <div className="days grid grid-cols-7">
           {blanks}
           {days}
         </div>
@@ -91,17 +104,18 @@ export function BookingCalendar({
 
   return (
     <>
-      <div className="pop-head">
+      <div className="flex justify-between items-center mb-5">
         <div>
-          <p className="t">
+          <p className={`${serifFont.className} text-[26px]`}>
             Your <em>dates</em>
           </p>
-          <p className="hint">{hint}</p>
+          <p className="text-[12px] text-muted tracking-[.06em]">{hint}</p>
         </div>
-        <div className="cal-nav">
+        <div className="flex gap-2">
           <button
             type="button"
             id="calPrev"
+            className="w-10 h-10 border border-line rounded-full grid place-items-center transition duration-300 enabled:hover:bg-ink enabled:hover:text-white disabled:opacity-30 disabled:cursor-default"
             aria-label="Previous month"
             disabled={calOffset === 0}
             onClick={() => onChangeOffset(Math.max(0, calOffset - 1))}
@@ -111,6 +125,7 @@ export function BookingCalendar({
           <button
             type="button"
             id="calNext"
+            className="w-10 h-10 border border-line rounded-full grid place-items-center transition duration-300 enabled:hover:bg-ink enabled:hover:text-white disabled:opacity-30 disabled:cursor-default"
             aria-label="Next month"
             disabled={calOffset >= 10}
             onClick={() => onChangeOffset(Math.min(10, calOffset + 1))}
@@ -119,22 +134,23 @@ export function BookingCalendar({
           </button>
         </div>
       </div>
-      <div className="cals">
+      <div className="grid grid-cols-2 max-[1020px]:grid-cols-1 gap-14">
         {renderMonth(base)}
         {renderMonth(nextMonth)}
       </div>
-      <div className="pop-done">
-        <p className="sum">
+      <div className="mt-6 flex justify-between items-center gap-5 flex-wrap">
+        <p className="text-[13px] text-muted tracking-[.04em]">
           {checkIn && checkOut ? (
             <>
-              <b>{fmt(checkIn)}</b> → <b>{fmt(checkOut)}</b> ·{" "}
+              <b className="text-ink">{fmt(checkIn)}</b> →{" "}
+              <b className="text-ink">{fmt(checkOut)}</b> ·{" "}
               {plural(nights, "night")}
             </>
           ) : (
             "Dates in the past can't be selected."
           )}
         </p>
-        <div style={{ display: "flex", gap: "26px", alignItems: "center" }}>
+        <div className="flex gap-[26px] items-center">
           <button
             type="button"
             className="textlink"
@@ -145,9 +161,8 @@ export function BookingCalendar({
           </button>
           <button
             type="button"
-            className="btn dark"
+            className="btn dark py-[14px] px-7"
             id="calDone"
-            style={{ padding: "14px 28px" }}
             onClick={onDone}
           >
             Done

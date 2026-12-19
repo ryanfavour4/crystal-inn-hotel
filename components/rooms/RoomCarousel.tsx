@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { serifFont } from "@/app/fonts";
 import { ArrowLeft, ArrowRight } from "@/components/ui/ArrowIcons";
 import type { Room } from "@/types/crystal";
 
@@ -27,7 +28,7 @@ export function RoomCarousel({
 
   return (
     <div
-      className="room-view imgreveal"
+      className="room-view imgreveal relative aspect-[21/10.5] max-[720px]:aspect-[4/4.6] overflow-hidden bg-ivory2"
       id="roomView"
       onTouchStart={(e) => {
         touchStartX.current = e.touches[0].clientX;
@@ -44,21 +45,26 @@ export function RoomCarousel({
       }}
     >
       {rooms.map((room, i) => (
-        <figure key={room.short} className={i === activeIndex ? "on" : undefined}>
+        <figure key={i} className={i === activeIndex ? "on" : undefined}>
           <img
             src={room.img}
             alt={room.alt}
+            className="w-full h-full object-cover"
             loading={i ? "lazy" : undefined}
           />
         </figure>
       ))}
-      <span className="room-count" id="roomCount">
-        0{activeIndex + 1} — 0{rooms.length}
+      <span
+        className={`${serifFont.className} room-count-shadow absolute z-[3] left-[26px] bottom-[22px] text-white text-[20px] tracking-[.14em]`}
+        id="roomCount"
+      >
+        {`0${activeIndex + 1} — 0${rooms.length}`}
       </span>
-      <div className="room-arrows">
+      <div className="room-arrows absolute z-[3] right-[22px] bottom-[18px] flex gap-[10px]">
         <button
           id="roomPrev"
           type="button"
+          className="w-[54px] h-[54px] rounded-full text-white grid place-items-center transition duration-[350ms]"
           aria-label="Previous room"
           onClick={handlePrev}
         >
@@ -67,6 +73,7 @@ export function RoomCarousel({
         <button
           id="roomNext"
           type="button"
+          className="w-[54px] h-[54px] rounded-full text-white grid place-items-center transition duration-[350ms]"
           aria-label="Next room"
           onClick={handleNext}
         >

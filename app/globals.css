@@ -1,2 +1,76 @@
 @import "tailwindcss";
+@import "./colors.css";
+@import "./animations.css";
+@import "./backgrounds.css";
 @import "./crystal.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    line-height: normal;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    color: inherit;
+    min-height: 2rem;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 3px;
+  }
+
+  em {
+    font-style: italic;
+    font-weight: 300;
+  }
+}
+
+@utility label-caps {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+}
+
+@utility note-caps {
+  font-size: 11.5px;
+  letter-spacing: .1em;
+  color: var(--color-faint);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@utility container-pad {
+  padding-inline: clamp(20px, 5vw, 72px);
+}
+
+@utility section-wrap {
+  padding: clamp(90px, 12vw, 170px) clamp(20px, 5vw, 72px);
+}

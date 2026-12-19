@@ -1,5 +1,6 @@
 "use client";
 
+import { serifFont } from "@/app/fonts";
 import { ArrowRight } from "@/components/ui/ArrowIcons";
 import type { BookingPopKind, StayState } from "@/types/crystal";
 import { fmtShort, plural } from "@/utils/booking";
@@ -48,25 +49,30 @@ export function BookingWidget({
       : "Select your dates";
 
   return (
-    <div className="booking-wrap" id="booking">
-      <div id="mobileBook">
+    <div
+      className="relative z-20 container-pad -mt-[58px] max-[720px]:-mt-[46px] max-[720px]:px-4"
+      id="booking"
+    >
+      <div id="mobileBook" className="hidden mobile-book-shadow bg-white p-2">
         <button
           id="mobileBookBtn"
           type="button"
+          className="w-full flex justify-between items-center gap-4 py-4 px-[14px] text-left"
           aria-haspopup="dialog"
           onClick={onOpenMobileModal}
         >
           <span>
-            <span className="k">Reservations</span>
+            <span className="text-[10px] font-bold tracking-[.28em] text-faint uppercase">
+              Reservations
+            </span>
             <span
-              className="v"
+              className={`${serifFont.className} block text-[21px] mt-[5px] leading-[1.15]`}
               id="mobileSummary"
-              style={{ display: "block" }}
             >
               {mobileSummary}
             </span>
           </span>
-          <span className="go">
+          <span className="bg-ink text-ivory w-[52px] h-[52px] rounded-full grid place-items-center flex-none">
             <ArrowRight width={18} height={12} />
           </span>
         </button>

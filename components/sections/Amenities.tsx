@@ -1,3 +1,4 @@
+import { serifFont } from "@/app/fonts";
 import { AMENITIES } from "@/data/amenities";
 import type { AmenityIconKey } from "@/types/crystal";
 
@@ -11,6 +12,7 @@ function AmenityIcon({ icon }: { icon: AmenityIconKey }) {
       stroke="currentColor"
       strokeWidth="1.2"
       strokeLinecap="round"
+      className="inline align-baseline text-bronze mb-5"
       aria-hidden="true"
     >
       {icon === "bell" && (
@@ -37,27 +39,33 @@ function AmenityIcon({ icon }: { icon: AmenityIconKey }) {
 
 export function Amenities() {
   return (
-    <section className="amenities" aria-label="Hotel highlights">
-      <div className="in">
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "baseline",
-            gap: "24px",
-            flexWrap: "wrap",
-          }}
-          className="reveal"
-        >
-          <p className="label sec-label">Hotel Highlights</p>
-          <p className="note">Facilities shown subject to confirmation</p>
+    <section
+      className="relative bg-white border-y border-line-soft"
+      aria-label="Hotel highlights"
+    >
+      <div className="max-w-[1440px] mx-auto pt-16 container-pad pb-14">
+        <div className="reveal flex justify-between items-baseline gap-6 flex-wrap">
+          <p className="label-caps sec-label">Hotel Highlights</p>
+          <p className="note-caps">Facilities shown subject to confirmation</p>
         </div>
-        <div className="amen-grid" id="amenGrid">
+        <div
+          className="grid grid-cols-5 max-[1020px]:grid-cols-2 max-[1020px]:gap-x-5 max-[1020px]:gap-y-[38px] mt-11"
+          id="amenGrid"
+        >
           {AMENITIES.map((item) => (
-            <div className="amen reveal" key={item.title}>
+            <div
+              className="amen reveal py-2 pr-[30px] mr-[30px] border-r border-line-soft"
+              key={item.title}
+            >
               <AmenityIcon icon={item.icon} />
-              <h4>{item.title}</h4>
-              <p>{item.description}</p>
+              <h4
+                className={`${serifFont.className} text-[23px] font-medium leading-[1.15] mb-2`}
+              >
+                {item.title}
+              </h4>
+              <p className="text-[12.5px] text-muted leading-[1.6]">
+                {item.description}
+              </p>
             </div>
           ))}
         </div>
