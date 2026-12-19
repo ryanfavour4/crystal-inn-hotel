@@ -127,7 +127,7 @@ export function Rooms({ reduced, onExploreRoom }: RoomsProps) {
             const isOn = i === activeIndex;
             return (
               <button
-                key={room.short}
+                key={i}
                 type="button"
                 role="tab"
                 className={`flex-1 text-left pt-4 px-[2px] pb-[14px] border-t border-line relative text-[11px] font-bold tracking-[.2em] uppercase transition-colors duration-300 min-h-[52px] ${
