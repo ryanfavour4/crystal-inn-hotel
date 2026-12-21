@@ -147,8 +147,7 @@ export function Rooms({ reduced, onExploreRoom }: RoomsProps) {
           })}
         </div>
         <p className="note-caps mt-[26px]">
-          Room names, sizes and rates will be published once confirmed by the
-          hotel
+          Real rooms and rates at Crystal Inn
         </p>
       </div>
     </section>

@@ -132,8 +132,7 @@ export function Footer() {
           © <span id="year">{year}</span> Crystal Hotels. All rights reserved.
         </span>
         <span>
-          Photography shown for design presentation, to be replaced with the
-          property&apos;s own.
+          Crystal Inn, Akute.
         </span>
         <a className="py-2" href="#top">
           Back to top ↑
