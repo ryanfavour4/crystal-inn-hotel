@@ -46,7 +46,7 @@ export function Amenities() {
       <div className="max-w-[1440px] mx-auto pt-16 container-pad pb-14">
         <div className="reveal flex justify-between items-baseline gap-6 flex-wrap">
           <p className="label-caps sec-label">Hotel Highlights</p>
-          <p className="note-caps">Facilities shown subject to confirmation</p>
+          <p className="note-caps">Hotel highlights</p>
         </div>
         <div
           className="grid grid-cols-5 max-[1020px]:grid-cols-2 max-[1020px]:gap-x-5 max-[1020px]:gap-y-[38px] mt-11"

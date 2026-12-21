@@ -136,7 +136,7 @@ export function Rooms({ reduced, onExploreRoom }: RoomsProps) {
                 aria-selected={isOn}
                 onClick={() => setActiveIndex(i)}
               >
-                {`Placeholder 0${i + 1}`}
+                {`Room 0${i + 1}`}
                 <span
                   className={`${serifFont.className} block text-[19px] max-[720px]:text-[15px] tracking-normal normal-case font-medium mt-[5px] text-inherit`}
                 >
