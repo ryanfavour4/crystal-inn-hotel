@@ -70,7 +70,7 @@ export function Rooms({ reduced, onExploreRoom }: RoomsProps) {
           </div>
           <div>
             <p className="text-[15.5px] leading-[1.7] tracking-[.1em] text-faint uppercase font-semibold">
-              {`Room category 0${activeIndex + 1}`}
+              {`Room 0${activeIndex + 1} of 07 · Crystal Hotels`}
             </p>
             <h3
               className={`${serifFont.className} font-normal text-[clamp(30px,3.4vw,46px)] leading-[1.08] mt-2 mb-3`}
@@ -84,26 +84,26 @@ export function Rooms({ reduced, onExploreRoom }: RoomsProps) {
             <div className="flex gap-0 mt-5 flex-wrap">
               <div className="pr-7 mr-7 border-r border-line">
                 <p className="text-[9.5px] leading-[1.7] font-bold tracking-[.24em] text-faint uppercase">
-                  Booking
+                  Rate
                 </p>
                 <p className={`${serifFont.className} text-[19px] leading-[1.7] mt-1`}>
-                  Online
+                  {currentRoom.titleEm.replace('.', '')}
                 </p>
               </div>
               <div className="pr-7 mr-7 border-r border-line">
                 <p className="text-[9.5px] leading-[1.7] font-bold tracking-[.24em] text-faint uppercase">
-                  Payment
+                  Per
                 </p>
                 <p className={`${serifFont.className} text-[19px] leading-[1.7] mt-1`}>
-                  Online
+                  Night
                 </p>
               </div>
               <div>
                 <p className="text-[9.5px] leading-[1.7] font-bold tracking-[.24em] text-faint uppercase">
-                  Confirmation
+                  Rooms
                 </p>
                 <p className={`${serifFont.className} text-[19px] leading-[1.7] mt-1`}>
-                  Instant
+                  Seven in all
                 </p>
               </div>
             </div>
@@ -118,7 +118,7 @@ export function Rooms({ reduced, onExploreRoom }: RoomsProps) {
           </button>
         </div>
         <div
-          className="room-tabs flex gap-3 mt-11"
+          className="room-tabs grid grid-cols-4 max-[720px]:grid-cols-2 gap-x-6 gap-y-2 mt-11"
           id="roomTabs"
           role="tablist"
           aria-label="Room categories"
@@ -130,13 +130,13 @@ export function Rooms({ reduced, onExploreRoom }: RoomsProps) {
                 key={i}
                 type="button"
                 role="tab"
-                className={`flex-1 text-left pt-4 px-[2px] pb-[14px] border-t border-line relative text-[11px] font-bold tracking-[.2em] uppercase transition-colors duration-300 min-h-[52px] ${
+                className={`text-left pt-4 px-[2px] pb-[14px] border-t border-line relative text-[11px] font-bold tracking-[.2em] uppercase transition-colors duration-300 min-h-[52px] ${
                   isOn ? "on text-ink" : "text-faint"
                 }`}
                 aria-selected={isOn}
                 onClick={() => setActiveIndex(i)}
               >
-                {`Room 0${i + 1}`}
+                {`0${i + 1} · ${room.titleEm.replace('.', '')}`}
                 <span
                   className={`${serifFont.className} block text-[19px] max-[720px]:text-[15px] tracking-normal normal-case font-medium mt-[5px] text-inherit`}
                 >
@@ -146,9 +146,7 @@ export function Rooms({ reduced, onExploreRoom }: RoomsProps) {
             );
           })}
         </div>
-        <p className="note-caps mt-[26px]">
-          Real rooms and rates at Crystal Inn
-        </p>
+        
       </div>
     </section>
   );
