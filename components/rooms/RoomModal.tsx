@@ -12,11 +12,9 @@ interface RoomModalProps {
 }
 
 const ROOM_DETAIL_FACTS: Array<[string, string]> = [
-  ["Sleeps", "To be confirmed"],
-  ["Size", "To be confirmed"],
-  ["Bedding", "To be confirmed"],
-  ["View", "To be confirmed"],
-  ["Rate", "On enquiry"],
+  ["Booking", "Online"],
+  ["Payment", "Online"],
+  ["Confirmation", "Instant"],
 ];
 
 export function RoomModal({
@@ -68,7 +66,7 @@ export function RoomModal({
             <div className="max-w-[1100px] mx-auto pt-11 container-pad pb-[calc(50px+env(safe-area-inset-bottom,0px))] grid grid-cols-[1.6fr_1fr] max-[720px]:grid-cols-1 gap-[clamp(30px,6vw,80px)]">
               <div>
                 <p className="note-caps">
-                  {`Room category 0${roomIndex + 1} · presentation placeholder`}
+                  {`Room category 0${roomIndex + 1}`}
                 </p>
                 <h3
                   className={`${serifFont.className} font-normal text-[clamp(34px,4.5vw,54px)] leading-[1.05] mt-3 mb-4`}
@@ -78,11 +76,6 @@ export function RoomModal({
                 </h3>
                 <p className="text-muted leading-[1.75] text-[15.5px]">
                   {room.copy}
-                </p>
-                <p className="text-muted leading-[1.75] text-[15.5px] mt-4">
-                  Full details — bedding, view, bathroom and in-room amenities —
-                  will be published here from the hotel&apos;s confirmed room
-                  inventory. Nothing on this page is invented in the meantime.
                 </p>
                 <div className="mt-[30px]">
                   <button

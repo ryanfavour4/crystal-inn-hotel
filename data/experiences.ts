@@ -6,7 +6,7 @@ export const EXPERIENCES: Experience[] = [
     title: "The Pool",
     description:
       "Water, warmth and long light. A place to begin the morning slowly, or to watch the day close over the terraces.",
-    note: "Hours to be confirmed",
+    note: "Open daily",
     img: "/images/exp-pool.jpg",
     alt: "A still pool at sunset beside the hotel terraces",
   },
@@ -15,7 +15,7 @@ export const EXPERIENCES: Experience[] = [
     title: "Wellness",
     description:
       "Stone, steam and silence. Spaces composed for restoration, away from the pace of the city outside.",
-    note: "Treatments to be confirmed",
+    note: "By appointment",
     img: "/images/exp-wellness.jpg",
     alt: "A quiet stone wellness space with warm wood and low light",
     flip: true,
@@ -25,7 +25,7 @@ export const EXPERIENCES: Experience[] = [
     title: "The Rituals",
     description:
       "Deep baths, pressed linen, coffee exactly as you take it. At Crystal, luxury lives in the small things done properly.",
-    note: "Guest services to be confirmed",
+    note: "Guest services",
     img: "/images/exp-rituals.jpg",
     alt: "A marble bathroom with a freestanding bath before full-height glass",
   },

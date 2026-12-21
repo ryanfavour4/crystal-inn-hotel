@@ -5,9 +5,9 @@ import { serifFont } from "@/app/fonts";
 import { ArrowRight } from "@/components/ui/ArrowIcons";
 
 const LOCATION_ROWS: Array<[string, string]> = [
-  ["Address", "To be confirmed"],
-  ["Nearby", "Landmarks to be verified"],
-  ["Arrivals", "Transfer details to follow"],
+  ["Address", "7 Osuolale Street, Olambe, Akute"],
+  ["Nearby", "Beside Zefa Microfinance Bank"],
+  ["Area", "Ifo, Ogun State"],
 ];
 
 export function Location() {
@@ -65,7 +65,7 @@ export function Location() {
           </button>
           <p className="note-caps mt-[18px] min-h-4" id="locNote">
             {showNote
-              ? "Directions will open here once the hotel confirms its address."
+              ? "7 Osuolale Street, beside Zefa Microfinance Bank, Olambe, Akute, Ifo, Ogun State."
               : ""}
           </p>
         </div>

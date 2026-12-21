@@ -70,7 +70,7 @@ export function Rooms({ reduced, onExploreRoom }: RoomsProps) {
           </div>
           <div>
             <p className="text-[15.5px] leading-[1.7] tracking-[.1em] text-faint uppercase font-semibold">
-              {`Room category 0${activeIndex + 1} · presentation placeholder`}
+              {`Room category 0${activeIndex + 1}`}
             </p>
             <h3
               className={`${serifFont.className} font-normal text-[clamp(30px,3.4vw,46px)] leading-[1.08] mt-2 mb-3`}
@@ -84,26 +84,26 @@ export function Rooms({ reduced, onExploreRoom }: RoomsProps) {
             <div className="flex gap-0 mt-5 flex-wrap">
               <div className="pr-7 mr-7 border-r border-line">
                 <p className="text-[9.5px] leading-[1.7] font-bold tracking-[.24em] text-faint uppercase">
-                  Sleeps
+                  Booking
                 </p>
                 <p className={`${serifFont.className} text-[19px] leading-[1.7] mt-1`}>
-                  To confirm
+                  Online
                 </p>
               </div>
               <div className="pr-7 mr-7 border-r border-line">
                 <p className="text-[9.5px] leading-[1.7] font-bold tracking-[.24em] text-faint uppercase">
-                  Size
+                  Payment
                 </p>
                 <p className={`${serifFont.className} text-[19px] leading-[1.7] mt-1`}>
-                  To confirm
+                  Online
                 </p>
               </div>
               <div>
                 <p className="text-[9.5px] leading-[1.7] font-bold tracking-[.24em] text-faint uppercase">
-                  Rate
+                  Confirmation
                 </p>
                 <p className={`${serifFont.className} text-[19px] leading-[1.7] mt-1`}>
-                  On enquiry
+                  Instant
                 </p>
               </div>
             </div>

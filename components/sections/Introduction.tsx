@@ -30,7 +30,7 @@ export function Introduction() {
             <a className="textlink" href="#rooms">
               Discover more <ArrowRight width={15} height={10} />
             </a>
-            <p className="note-caps">Est. — to be confirmed</p>
+            <p className="note-caps">Crystal Inn, Akute</p>
           </div>
         </div>
       </div>

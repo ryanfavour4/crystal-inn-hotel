@@ -84,17 +84,11 @@ export function Footer() {
             <li className="mb-1">
               <span className="inline-block py-[7px] text-[14px] text-footer-text">
                 Privacy Policy{" "}
-                <span className="inline-block py-[7px] text-footer-dim text-[12px]">
-                  · to follow
-                </span>
               </span>
             </li>
             <li className="mb-1">
               <span className="inline-block py-[7px] text-[14px] text-footer-text">
                 Terms &amp; Conditions{" "}
-                <span className="inline-block py-[7px] text-footer-dim text-[12px]">
-                  · to follow
-                </span>
               </span>
             </li>
           </ul>
@@ -106,34 +100,22 @@ export function Footer() {
           <ul className="list-none">
             <li className="mb-1">
               <span className="inline-block py-[7px] text-[14px] text-footer-text">
-                Address{" "}
-                <span className="inline-block py-[7px] text-footer-dim text-[12px]">
-                  · to be confirmed
-                </span>
+                7 Osuolale Street, Olambe, Akute
               </span>
             </li>
             <li className="mb-1">
               <span className="inline-block py-[7px] text-[14px] text-footer-text">
-                Reservations{" "}
-                <span className="inline-block py-[7px] text-footer-dim text-[12px]">
-                  · to be confirmed
-                </span>
+                Reservations · +234 802 513 5877
               </span>
             </li>
             <li className="mb-1">
               <span className="inline-block py-[7px] text-[14px] text-footer-text">
-                Email{" "}
-                <span className="inline-block py-[7px] text-footer-dim text-[12px]">
-                  · to be confirmed
-                </span>
+                WhatsApp · +234 802 513 5877
               </span>
             </li>
             <li className="mb-1">
               <span className="inline-block py-[7px] text-[14px] text-footer-text">
-                Instagram{" "}
-                <span className="inline-block py-[7px] text-footer-dim text-[12px]">
-                  · to be confirmed
-                </span>
+                Crystal Inn
               </span>
             </li>
           </ul>
